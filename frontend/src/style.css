@@ -1,0 +1,321 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@layer base {body{@apply bg-white text-ink font-sans text-sm;}button:disabled{@apply opacity-50 cursor-not-allowed;}a{@apply text-navy;}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{@apply outline outline-2 outline-offset-2 outline-sky-600;}}
+@layer components {.topbar{@apply bg-navy text-white flex items-stretch justify-between min-h-[70px] px-3 sm:px-10;}.brand{@apply flex items-center gap-3 font-bold text-lg border-l-4 border-rose-500 px-3 sm:px-8;}.brandmark{@apply grid place-items-center w-11 h-11 rounded-full border-2 border-sky-400 text-sky-400 font-extrabold text-xl shrink-0;}.account{@apply flex gap-3 items-center bg-white text-navy px-3 text-xs;}.topnav{@apply bg-navy border-t border-slate-400 flex overflow-x-auto px-3 sm:px-10;}.topnav a{@apply whitespace-nowrap text-white px-4 py-3 border-r border-slate-500 font-medium;}.topnav .active{@apply bg-slate-600;}.notice{@apply bg-slate-100 text-center text-xs font-medium py-2 px-3 text-navy;}.sidebar{@apply hidden xl:flex flex-col gap-1 w-48 shrink-0 border-r border-slate-200 py-8 px-3;}.sidebar a{@apply px-3 py-2 rounded;}.sidebar .active{@apply bg-slate-100 font-semibold;}.heading{@apply text-2xl sm:text-3xl font-bold text-navy;}.panel{@apply border border-slate-200 rounded-md p-4 sm:p-5 bg-white;}.primary{@apply bg-navy text-white px-4 py-2.5 rounded font-semibold text-sm inline-block;}.secondary{@apply border border-slate-300 text-navy px-3 py-2 rounded text-xs font-medium bg-white;}.danger{@apply border border-red-400 text-red-700 px-3 py-2 rounded text-xs font-medium bg-white;}.control{@apply block w-full border border-slate-300 rounded px-3 py-2.5 text-sm bg-white text-ink;}.label{@apply text-xs text-slate-500 mb-1 leading-relaxed;}.valuebox{@apply border border-slate-400 py-2 px-2 max-w-[300px] min-h-[34px];}.request-card{@apply border-y border-slate-300;}.companygrid{@apply grid grid-cols-2 gap-5 sm:gap-6 px-4 py-5 border-b border-slate-300;}.summarygrid{@apply grid grid-cols-2 md:grid-cols-3 2xl:grid-cols-6 gap-4 px-4 py-5 border-b border-slate-300;}.candidategrid{@apply grid grid-cols-2 md:grid-cols-4 gap-4;}.badge{@apply inline-block px-2 py-1.5 text-xs font-medium;}.badge.draft{@apply bg-amber-300 text-amber-950;}.badge.submitted{@apply bg-sky-200 text-sky-950;}.badge.approved,.badge.active{@apply bg-emerald-700 text-white;}.badge.inactive{@apply bg-slate-200 text-slate-700;}}
+
+
+/* SR CONSULTANCY UI V2 */
+
+:root {
+    --sr-navy: #24354f;
+    --sr-border: #d4d9e0;
+    --sr-muted: #798391;
+}
+
+body {
+    background: #ffffff;
+    color: var(--sr-navy);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+}
+
+.topbar {
+    min-height: 76px;
+    background: var(--sr-navy);
+    padding-left: 4%;
+    padding-right: 4%;
+}
+
+.brand {
+    font-size: 20px;
+    letter-spacing: -.3px;
+    border-right: 1px solid #ffffff80;
+}
+
+.brandmark {
+    width: 48px;
+    height: 48px;
+}
+
+.topnav {
+    padding-left: 4%;
+    padding-right: 4%;
+    scrollbar-width: thin;
+}
+
+.topnav a {
+    padding: 15px 18px;
+}
+
+.topnav a.active {
+    background: #3b506d;
+}
+
+.sidebar {
+    width: 200px;
+    background: #f8fafc;
+    padding: 24px 12px;
+}
+
+.sidebar a {
+    padding: 12px;
+    font-weight: 500;
+}
+
+.sidebar .active {
+    background: #24354f;
+    color: white;
+}
+
+.heading {
+    font-size: clamp(25px, 3vw, 38px);
+    letter-spacing: -.7px;
+    color: var(--sr-navy);
+}
+
+.panel {
+    border-color: var(--sr-border);
+    border-radius: 6px;
+}
+
+.primary {
+    background: var(--sr-navy);
+    transition: background .15s ease;
+}
+
+.primary:hover:not(:disabled) {
+    background: #385475;
+}
+
+.control {
+    border-color: #bac4d0;
+    min-height: 40px;
+}
+
+.sr-request-card {
+    border: 0;
+    border-top: 1px solid var(--sr-border);
+    border-bottom: 1px solid var(--sr-border);
+    background: #fff;
+    overflow: hidden;
+}
+
+.companygrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 20px 12px;
+    gap: 18px 28px;
+    border-color: var(--sr-border);
+}
+
+.valuebox {
+    max-width: 300px;
+    border-radius: 0;
+    border: 1px solid #adb5bf;
+    min-height: 36px;
+    font-size: 13px;
+    background: white;
+}
+
+.label {
+    font-size: 12px;
+    color: var(--sr-muted);
+    line-height: 1.5;
+    margin-bottom: 5px;
+}
+
+.summarygrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    padding: 18px 12px;
+    border-color: var(--sr-border);
+}
+
+.sr-insight {
+    min-height: 52px;
+    align-self: center;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.sr-request-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border-bottom: 1px solid var(--sr-border);
+}
+
+.sr-candidate-list {
+    background: #ffffff;
+}
+
+.candidategrid {
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, .9fr)
+        minmax(0, 1.2fr)
+        minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+}
+
+.sr-candidate-row {
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--sr-border);
+    font-size: 13px;
+}
+
+.candidategrid .badge {
+    display: block;
+    width: 100%;
+    min-height: 26px;
+    border-radius: 0;
+    padding: 5px 8px;
+    line-height: 1.4;
+}
+
+.badge.draft {
+    background: #e8c344;
+    color: #493900;
+}
+
+.badge.submitted {
+    background: #bae6fd;
+    color: #075985;
+}
+
+.badge.approved {
+    background: #21863a;
+    color: #ffffff;
+}
+
+footer {
+    background: #ffffff;
+    padding: 24px 4%;
+}
+
+@media (min-width: 1500px) {
+
+    .summarygrid {
+        grid-template-columns:
+            .9fr 1.4fr .9fr 1fr 1fr 110px;
+    }
+
+    .sr-insight {
+        min-height: 85px;
+    }
+
+}
+
+@media (max-width: 767px) {
+
+    .topbar {
+        min-height: 64px;
+        padding: 0 8px;
+    }
+
+    .brand {
+        font-size: 15px;
+        padding: 0 8px;
+    }
+
+    .brandmark {
+        width: 36px;
+        height: 36px;
+        font-size: 16px;
+    }
+
+    .account {
+        gap: 6px;
+        padding: 0 5px;
+    }
+
+    .account button {
+        padding: 7px 10px;
+        font-size: 11px;
+    }
+
+    .topnav {
+        padding: 0;
+    }
+
+    .topnav a {
+        padding: 12px 15px;
+        font-size: 12px;
+    }
+
+    .companygrid,
+    .summarygrid,
+    .candidategrid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+        gap: 14px 12px;
+    }
+
+    .companygrid,
+    .summarygrid,
+    .sr-candidate-row {
+        padding: 14px 7px;
+    }
+
+    .valuebox {
+        font-size: 12px;
+    }
+
+    .label {
+        font-size: 11px;
+    }
+
+    .sr-candidate-row {
+        font-size: 12px;
+    }
+
+    .sr-insight {
+        grid-column: 1 / -1;
+        min-height: 40px;
+    }
+
+    .candidategrid .badge {
+        font-size: 11px;
+    }
+
+}
+/* SR COMPANY UI V3 */
+.sr-company-view .topbar,.sr-company-view .topnav {background:#24354f;padding-inline:max(4%,calc((100% - 1240px)/2));}
+.sr-company-view .topbar {min-height:74px;}
+.sr-company-view .topnav {border-top:2px solid white;}
+.sr-company-view .topnav a {white-space:nowrap;font-size:13px;}
+.sr-company-view .brand {border-right:1px solid white;}
+.sr-company-view main {max-width:1120px;margin-inline:auto;width:100%;padding-top:36px;}
+.sr-company-view .sr-list-title {display:block;text-align:center;margin-bottom:34px;}
+.sr-company-view .sr-list-title h1 {font-size:clamp(27px,4vw,46px);line-height:1.2;margin-bottom:18px;}
+.sr-company-view .sr-list-filters {border-radius:0;border-color:#d0d3d7;}
+.sr-company-view .sr-request-card {border-radius:0;box-shadow:none;}
+.sr-company-view .companygrid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:20px 12px;gap:20px 32px;}
+.sr-company-view .valuebox {width:100%;max-width:300px;border:1px solid #b4b4b4;border-radius:0;min-height:34px;}
+.sr-company-view .summarygrid {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;padding:18px 12px;align-items:start;}
+.sr-company-view .sr-insight {min-height:72px;align-self:center;line-height:1.4;font-size:12px;}
+.sr-company-view .label {color:#727b88;font-size:12px;margin-bottom:5px;}
+.sr-company-view .sr-request-actions {display:flex;gap:10px;justify-content:space-between;align-items:center;border-bottom:1px solid #d0d3d7;padding:10px 12px;}
+.sr-company-view .candidategrid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;}
+.sr-company-view .sr-candidate-row {padding:13px 12px;border-bottom:1px solid #ccc;font-size:13px;}
+.sr-company-view .candidategrid .badge {display:block;width:100%;border-radius:0;padding:4px 7px;line-height:1.4;min-height:24px;}
+.sr-company-view .badge.draft {background:#e5be37;color:#493900;}
+.sr-company-view .badge.submitted {background:#246fae;color:#fff;}
+.sr-company-view .badge.approved {background:#21863a;color:#fff;}
+.sr-top-strip {background:#24354f;color:white;text-align:right;padding:9px 4%;font-size:12px;}
+.sr-company-view footer {border-top:0;}
+@media(max-width:1023px){.sr-company-view .summarygrid {grid-template-columns:repeat(3,minmax(0,1fr));}}
+@media(max-width:639px){.sr-company-view main {padding:24px 12px;}.sr-company-view .topbar,.sr-company-view .topnav {padding-inline:8px;}.sr-company-view .brand {font-size:14px;}.sr-company-view .account {gap:5px;flex-wrap:wrap;justify-content:flex-end;}.sr-company-view .summarygrid,.sr-company-view .candidategrid {grid-template-columns:repeat(2,minmax(0,1fr));}.sr-company-view .companygrid,.sr-company-view .summarygrid,.sr-company-view .sr-candidate-row {gap:12px;padding:12px 6px;}.sr-company-view .sr-insight {min-height:44px;}.sr-company-view .label {font-size:11px;}}
+
+/* SR BRANDING V4 */
+.sr-brandmark img {width:100%;height:100%;object-fit:contain;background:#fff;border-radius:4px;}
+.sr-brandmark:has(img) {border:0;border-radius:4px;}
+.sr-footer-logo {display:inline-grid;vertical-align:middle;margin-right:12px;}
+.sr-logo-preview {display:flex;align-items:center;gap:16px;padding:16px;background:#f8fafc;border:1px solid #d4d9e0;border-radius:6px;overflow-wrap:anywhere;}
+.sr-logo-preview img,.sr-logo-preview span {width:72px;height:72px;object-fit:contain;flex-shrink:0;background:white;border-radius:4px;}
+.sr-logo-preview span {display:grid;place-items:center;color:#24354f;font-weight:700;font-size:24px;}
