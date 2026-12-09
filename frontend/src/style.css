@@ -319,3 +319,328 @@ footer {
 .sr-logo-preview {display:flex;align-items:center;gap:16px;padding:16px;background:#f8fafc;border:1px solid #d4d9e0;border-radius:6px;overflow-wrap:anywhere;}
 .sr-logo-preview img,.sr-logo-preview span {width:72px;height:72px;object-fit:contain;flex-shrink:0;background:white;border-radius:4px;}
 .sr-logo-preview span {display:grid;place-items:center;color:#24354f;font-weight:700;font-size:24px;}
+
+/* SR DASHBOARD V8 */
+
+.sr-company-view {
+    --brand: #174653;
+    --surface: #ffffff;
+    --line: #d5dee2;
+    --ink: #203640;
+    --muted: #667781;
+
+    background: #f6f8f9;
+    color: var(--ink);
+}
+
+.sr-company-view .topbar {
+    min-height: 76px;
+    background: var(--brand);
+    padding-inline: 5%;
+}
+
+.sr-company-view .brand {
+    border: none;
+    font-size: 20px;
+}
+
+.sr-company-view .brandmark {
+    border-radius: 10px;
+    border-color: #ffffff;
+    color: #ffffff;
+}
+
+.sr-company-view .topnav {
+    background: var(--brand);
+    padding-inline: 5%;
+    border-top: 1px solid #ffffff35;
+}
+
+.sr-company-view .topnav a {
+    padding: 16px 22px;
+    border: none;
+    font-size: 14px;
+}
+
+.sr-company-view .topnav a.active {
+    background: #ffffff20;
+    box-shadow: inset 0 -3px #9edbcf;
+}
+
+.sr-company-view .notice {
+    background: #e5f0ee;
+    color: #174653;
+    font-size: 12px;
+    line-height: 1.6;
+    padding: 10px 16px;
+}
+
+.sr-company-view .sidebar {
+    display: none;
+}
+
+.sr-company-view main {
+    max-width: 1180px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 36px 24px 60px;
+}
+
+.sr-company-view .sr-list-title {
+    text-align: left;
+    margin-bottom: 24px;
+}
+
+.sr-company-view .heading {
+    color: var(--brand);
+    font-size: clamp(26px, 3vw, 38px);
+    font-weight: 700;
+}
+
+.sr-company-view .sr-list-filters {
+    background: white;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+}
+
+.sr-company-view .sr-request-card {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 24px;
+    box-shadow: none;
+}
+
+.sr-company-view .companygrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 40px;
+    padding: 24px;
+    border-bottom: 1px solid var(--line);
+    background: #f8fafb;
+}
+
+.sr-company-view .valuebox {
+    width: 100%;
+    max-width: 340px;
+    min-height: 36px;
+    border: 1px solid #b9c7ce;
+    background: white;
+    border-radius: 4px;
+    padding: 8px 10px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.sr-company-view .label {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 400;
+    margin-bottom: 5px;
+}
+
+.sr-company-view .summarygrid {
+    display: grid;
+    grid-template-columns:
+        1fr 1.4fr .9fr 1fr 1fr 115px;
+
+    gap: 18px;
+    padding: 22px 24px;
+    align-items: start;
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.sr-company-view .summarygrid > div,
+.sr-company-view .candidategrid > div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.sr-company-view .primary {
+    background: var(--brand);
+    color: white;
+    border-radius: 6px;
+}
+
+.sr-company-view .primary:hover:not(:disabled) {
+    background: #226273;
+}
+
+.sr-company-view .sr-insight {
+    min-height: 54px;
+    padding: 10px;
+    font-size: 12px;
+    text-align: center;
+}
+
+.sr-company-view .sr-request-actions {
+    padding: 12px 24px;
+    background: #f8fafb;
+    border-bottom: 1px solid var(--line);
+}
+
+.sr-company-view .candidategrid {
+    display: grid;
+    grid-template-columns:
+        minmax(0,1fr)
+        minmax(0,1fr)
+        minmax(0,1.2fr)
+        minmax(0,1fr);
+
+    gap: 18px;
+    align-items: start;
+}
+
+.sr-company-view .sr-candidate-row {
+    padding: 13px 24px;
+    min-height: 65px;
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.sr-company-view .sr-candidate-row:hover {
+    background: #f4f8f8;
+}
+
+.sr-company-view .candidategrid .badge {
+    display: block;
+    width: 100%;
+    min-height: 26px;
+    padding: 5px 8px;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.sr-company-view .badge.draft {
+    background: #e8c344;
+    color: #493900;
+}
+
+.sr-company-view .badge.submitted {
+    background: #327dbb;
+    color: #ffffff;
+}
+
+.sr-company-view .badge.approved {
+    background: #21863a;
+    color: #ffffff;
+}
+
+.sr-company-view .sr-top-strip {
+    background: var(--brand);
+    padding: 12px 5%;
+}
+
+.sr-company-view footer {
+    color: var(--brand);
+    background: white;
+    padding: 28px 5%;
+}
+
+@media(max-width: 1024px) {
+
+    .sr-company-view .summarygrid {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+@media(max-width: 640px) {
+
+    .sr-company-view main {
+        padding: 20px 12px 40px;
+    }
+
+    .sr-company-view .topbar {
+        min-height: 64px;
+        padding-inline: 8px;
+    }
+
+    .sr-company-view .brand {
+        font-size: 14px;
+        padding-inline: 8px;
+    }
+
+    .sr-company-view .topnav {
+        padding-inline: 0;
+    }
+
+    .sr-company-view .topnav a {
+        font-size: 12px;
+        padding: 13px 15px;
+    }
+
+    .sr-company-view .companygrid,
+    .sr-company-view .summarygrid,
+    .sr-company-view .candidategrid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 14px 10px;
+    }
+
+    .sr-company-view .companygrid,
+    .sr-company-view .summarygrid,
+    .sr-company-view .sr-candidate-row,
+    .sr-company-view .sr-request-actions {
+        padding: 14px 12px;
+    }
+
+    .sr-company-view .label {
+        font-size: 11px;
+    }
+
+    .sr-company-view .valuebox,
+    .sr-company-view .sr-candidate-row {
+        font-size: 12px;
+    }
+
+    .sr-company-view .candidategrid .badge {
+        font-size: 11px;
+    }
+
+    .sr-company-view .sr-insight {
+        min-height: 44px;
+    }
+
+}
+
+/* SR WORKSPACE V9 */
+
+.sr-admin-view main,
+.sr-company-view main {
+    min-width: 0;
+}
+
+.sr-request-card {
+    border-radius: 8px;
+    border: 1px solid #d5dee2;
+    background: white;
+    box-shadow: none;
+}
+
+.sr-candidate-row {
+    padding: 12px 16px;
+    border-bottom: 1px solid #d5dee2;
+}
+
+.sr-candidate-row .label {
+    font-size: 12px;
+    color: #667781;
+}
+
+.sr-candidate-row .badge {
+    min-height: 25px;
+    border-radius: 4px;
+}
+
+.sr-list-title {
+    margin-bottom: 24px;
+}
+
