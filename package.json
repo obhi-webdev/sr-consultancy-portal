@@ -1,0 +1,27 @@
+{
+  "name": "sr-consultancy-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "npm ci --prefix frontend --include=dev && VITE_API_BASE=/api npm --prefix frontend run build",
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^5.1.0",
+    "express-rate-limit": "^7.5.1",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "9.13.3",
+    "nodemailer": "10.6.6",
+    "zod": "4.6.7"
+  },
+  "main": "server.js"
+}
